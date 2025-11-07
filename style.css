@@ -1,0 +1,176 @@
+.page {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+}
+
+.header {
+    margin: clamp(8px, 3vw, 30px) 0;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    align-items: center;
+}
+
+.name-game {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.logo {
+    font-size: clamp(10px, 4vw, 120px);
+    font-weight: 900;
+    color: #895bdf;
+}
+
+.score {
+    position: relative;
+    font-size: clamp(8px, 3vw, 32px);
+    font-weight: bold;
+    color: #ffffff;
+    border-radius: 20px;
+    padding: 0px clamp(10px, 4vw, 120px);
+
+    background: linear-gradient(145deg, #99fa99, #c068f3);
+    box-shadow:
+        inset 1px 6px 10px rgba(0, 0, 0, 0.541),
+        inset -3px -3px 8px rgba(255, 255, 255, 0.589),
+        0 0 15px 6px rgb(255, 255, 255);
+}
+
+.ball {
+    position: absolute;
+    left: 34%;
+    top: 5.5%;
+    transform: translate(-50%, -50%) translateY(20px);
+    opacity: 0;
+    color: #ffffff;
+    font-size: clamp(8px, 3vw, 32px);
+    font-weight: bold;
+    text-shadow: 0 0 6px rgba(0, 0, 0, 0.5);
+    transition: all 0.6s ease;
+    pointer-events: none;
+}
+
+.show {
+    opacity: 1;
+    transform: translate(-50%, -50%) translateY(-20px);
+}
+
+.time-round {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end
+}
+
+.time {
+    font-size: clamp(8px, 3vw, 32px);
+    font-weight: bold;
+    color: #ffffff;
+    border-radius: 20px;
+    padding: 0px clamp(10px, 4vw, 120px);
+    background: linear-gradient(145deg, #ca63e9, #c7f855);
+    box-shadow:
+        inset 1px 6px 10px rgba(0, 0, 0, 0.541),
+        inset -3px -3px 8px rgba(255, 255, 255, 0.589),
+        0 0 15px 6px rgb(255, 255, 255);
+}
+
+.game-section {
+    display: grid;
+    grid-template-columns: repeat(9, 1fr);
+    grid-template-rows: repeat(9, 1fr);
+    transform-origin: center;
+    transition: transform 0.10s ease-in-out;
+    backface-visibility: hidden;
+    gap: 2%;
+    width: 70vmin;
+    aspect-ratio: 1 / 1;
+}
+
+.cell {
+    justify-content: center;
+    background-repeat: no-repeat;
+    background-position: center;
+    transition: transform 0.15s ease-out;
+    aspect-ratio: 1 / 1;
+    will-change: transform;
+    border-radius: 20%;
+    box-shadow: 3px 4px 4px rgba(0, 0, 0, 0.123),
+        -6px -6px 12px rgba(255, 255, 255, 0.8);
+}
+
+.fall {
+    transform: translateY(10%);
+}
+
+.cell-1 {
+    background-image: url('./img/one.svg');
+    background-size: 68%;
+
+}
+
+.cell-2 {
+    background-image: url('./img/two.svg');
+    background-size: 60%;
+}
+
+.cell-4 {
+    background-image: url('./img/four.svg');
+    background-size: 50%;
+}
+
+.cell-8 {
+    background-image: url('./img/eight.svg');
+    background-size: 60%;
+}
+
+.cell-16 {
+    background-image: url('./img/sixteen.svg');
+    background-size: 80%;
+}
+
+.cell-32 {
+    background-image: url('./img/thirty_two.svg');
+    background-size: 80%;
+}
+
+.game-controls {
+    width: 70vmin;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 2rem;
+}
+
+.btn {
+    background: linear-gradient(145deg, #b76dfb, #8fffa3);
+    color: #fff;
+    font-weight: bold;
+    font-size: clamp(10px, 2.5vw, 24px);
+    border: none;
+    border-radius: 12px;
+    padding: 0.6em 1.5em;
+    box-shadow:
+        0 4px 8px rgba(0, 0, 0, 0.2),
+        inset 0 2px 4px rgba(255, 255, 255, 0.4);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-rotate {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    padding: 0;
+    font-size: 1.8rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+}
