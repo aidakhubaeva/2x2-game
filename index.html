@@ -3,42 +3,94 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="./style.css">
-    <link rel="stylesheet" href="./global.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <link rel="stylesheet" href="./style/fonts/fonts.css">
+    <link rel="stylesheet" href="./style/style.css">
+    <link rel="stylesheet" href="./style/global.css">
     <title>bambl</title>
 </head>
 
-<body class="page">
-    <div class="container">
-        <header class="header">
-            <div class="total-balls">
-                <span class="score">1200</span>
-                <span class="ball"></span>
-            </div>
-            <div class="name-game">
-                <div class="logo">
-                    <span class="logo">2+2</span>
-                </div>
-            </div>
-            <div class="time-round">
-                <span class="time">
-                    12:50
-                </span>
-            </div>
-        </header>
-        <main>
-            <section id="game">
-                <div class="game-section"></div>
-            </section>
-            <div class="game-controls">
-                <button class="btn btn-rotate">↻</button>
-                <button class="btn btn-restart">Начать сначала</button>
-            </div>
-        </main>
+<body class="page modal-open">
+    <div class="loading-screen">
+        <div class="loading-bar">
+            <div class="loading-progress"></div>
+        </div>
     </div>
-    <script src="./script.js"></script>
-    <script src="./time.js"></script>
+    <div class="welcome-screen">
+        <h1>Выбери игру</h1>
+        <button class="btn game-a game-selection" data-game="merge">A * A</button>
+        <button class="btn game-b game-selection" data-game="numberMath">B + B</button>
+    </div>
+    <header class="header">
+        <div class="total-balls">
+            <span class="score">
+                <span class="score-digit">0</span>
+                <span class="score-digit">0</span>
+                <span class="score-digit">0</span>
+                <span class="score-digit">0</span>
+            </span>
+            <span class="score-plus"></span>
+        </div>
+        <div class="time-round">
+            <span class="time">
+                <span class="time-digit">1</span>
+                <span class="time-digit">0</span>
+                <span class="time-separator">:</span>
+                <span class="time-digit">0</span>
+                <span class="time-digit">0</span>
+            </span>
+        </div>
+    </header>
+    <main>
+        <section id="game-section">
+            <div class="game"></div>
+        </section>
+
+        <div class="footer-controls">
+            <button class="footer-btn btn-option">
+                <span>↻</span>
+            </button>
+
+            <button class="footer-btn btn-welcome">
+                <span>⌂</span>
+            </button>
+
+            <button class="footer-btn btn-pause">
+                <span>Ⅱ</span>
+            </button>
+        </div>
+    </main>
+
+    <div id="modal"></div>
+
+    <template id="description-start">
+        <div class="container">
+            <p class="modal-text-start"></p>
+            <button class="btn btn-close">
+                <p class="btn-text">я понял</p>
+            </button>
+        </div>
+    </template>
+
+    <template id="game-over">
+        <div class="container">
+            <p class="modal-text-over"></p>
+            <p class="modal-score"></p>
+            <p class="modal-best-score"></p>
+
+            <div class="btn-over-block">
+                <button class="btn btn-restart">
+                    <p class="btn-text">играть</p>
+                </button>
+
+                <button class="btn btn-welcome">
+                    <p class="btn-text">выбрать игру</p>
+                </button>
+            </div>
+        </div>
+    </template>
+
+    <script type="module" src="./script/index.js"></script>
 </body>
 
 </html>

@@ -1,0 +1,101 @@
+*,
+*::after,
+*::before {
+    box-sizing: border-box;
+}
+
+
+html {
+    width: 100%;
+    height: 100%;
+    min-height: 100dvh;
+    background: #000;
+}
+
+body {
+    width: 70vmin;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 100dvh;
+    margin: 0 auto;
+    overflow: hidden;
+
+    text-shadow:
+        1px 0 #22bfff,
+        -1px 0 #22bfff,
+        0 1px #22bfff,
+        0 -1px #22bfff,
+        0 0 5px #22bfff,
+        0 0 12px #22bfff,
+        0 0 20px #22bfff;
+
+    font-weight: 700;
+    font-family: "Comfortaa", sans-serif;
+    font-size: clamp(15px, 3vw, 32px);
+    background: #000;
+    position: relative;
+    isolation: isolate;
+    color: #f3fcff;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: url('/img/dotted_black_background.svg') center / cover no-repeat;
+    opacity: 0.35;
+    pointer-events: none;
+    z-index: -1;
+}
+
+button,
+input,
+textarea,
+select {
+    font: inherit;
+    color: inherit;
+    text-shadow: inherit;
+}
+
+button {
+    border: none;
+    color: inherit;
+    text-shadow: inherit;
+}
+
+
+
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+span {
+    margin: 0;
+    padding: 0;
+    color: #f3fcff;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+*,
+*::after,
+*::before {
+    box-sizing: border-box;
+}
+
+button,
+input {
+    color: currentColor;
+    font-family: inherit;
+    font-size: inherit;
+}
+
+ul,
+ol {
+    list-style: none;
+}
